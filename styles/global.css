@@ -374,6 +374,40 @@ hr.rule { border: none; height: 1px; background: var(--color-border); margin: 0;
   margin-bottom: 2rem;
 }
 
+/* 年末あいさつ（2026年末・あとで削除）
+   .hero-logo はそのまま、重ねて表示する挨拶文の分だけ .hero-logo-wrap を
+   grid で2レイヤーに重ね、ロゴは消さず挨拶文の半透明の暗い背景を通して
+   うっすら透けて見える状態にする。挨拶文の方が縦に長い場合は wrap 全体が
+   自然に伸びるので #news-list 側のレイアウトは崩れない。 */
+.hero-logo-wrap {
+  display: grid;
+  grid-template-areas: "stack";
+  justify-items: center;
+  align-items: center;
+}
+.hero-logo-wrap > picture,
+.hero-logo-wrap > .year-end-greeting {
+  grid-area: stack;
+}
+.year-end-greeting {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 520px);
+  padding: 1.5rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(38, 43, 64, 0.72);
+  backdrop-filter: blur(3px);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.85rem, 3.6vw, 1rem);
+  line-height: var(--leading-body-ja);
+  color: var(--color-text);
+}
+.year-end-greeting p { margin: 0 0 1em; }
+.year-end-greeting p:last-child { margin-bottom: 0; }
+/* /年末あいさつ */
+
 /* === News list (hero) === */
 .news-list { max-width: 46ch; margin: 0 auto; }
 /* Legibility over the hand-drawn hero illustration comes from layered
